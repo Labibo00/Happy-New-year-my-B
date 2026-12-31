@@ -1,629 +1,736 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>أحبكِ.. يا براء 🌙</title>
+<meta name="theme-color" content="#0b0a12">
+<title>أحبكِ.. إلى براء 🌕</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo+Play:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root {
+    --bg-1: #0b0a12;
+    --bg-2: #05050a;
+    --gold: #f4d09b;
+    --rose: #e38aa0;
+    --text: #fdfaf6;
+    --muted: #c2bac7;
 }
 
-html, body {
-    width: 100%;
-    min-height: 100%;
-}
+* { box-sizing: border-box; }
 
 body {
+    margin: 0;
     min-height: 100vh;
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+    color: var(--text);
+    font-family: 'Cairo', sans-serif;
     overflow: hidden;
-    background: radial-gradient(ellipse at center, #101a35 0%, #070d1c 55%, #02050d 100%);
-    color: #fff;
-    font-family: 'Cairo Play', sans-serif;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
     user-select: none;
+    cursor: pointer;
 }
 
-#starsCanvas {
+canvas {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 0;
+    z-index: 1;
     pointer-events: none;
 }
 
-.main-container {
-    position: relative;
-    z-index: 2;
-    min-height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 25px 18px;
-}
-
-.title {
-    font-size: clamp(23px, 5vw, 34px);
-    color: #f5dca7;
-    margin-bottom: 15px;
-    text-align: center;
-    text-shadow: 0 0 20px rgba(245, 220, 167, .3);
-}
-
+/* القمر */
 .moon-container {
-    position: relative;
-    width: clamp(155px, 37vw, 230px);
-    height: clamp(155px, 37vw, 230px);
-    border-radius: 50%;
-    margin: 10px auto 28px;
-    overflow: hidden;
-    background: #030711;
-    box-shadow: 0 0 35px rgba(150, 175, 220, .12);
-    transition: box-shadow 1.5s ease;
+    position: fixed;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 180px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    transition: all 1.2s cubic-bezier(.25,1,.5,1);
 }
 
-.moon-base {
+.moon-glow {
+    position: absolute;
+    inset: -25px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,208,155,.35), transparent 70%);
+    opacity: .1;
+    transition: all 1.2s ease;
+}
+
+.moon-phase {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #151322;
+    box-shadow: inset -10px -10px 30px rgba(0,0,0,.8),
+                0 0 30px rgba(244,208,155,.2);
+    overflow: hidden;
+    transition: all 1.2s ease;
+}
+
+.moon-light {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff8db, #d5c9a9 65%, #928c7c);
+    background: radial-gradient(circle at 35% 35%,
+        #fffdf0 10%, #f4d09b 55%, #dfa56b 95%);
+    box-shadow: 0 0 25px rgba(244,208,155,.45);
     opacity: 0;
-    transition: opacity 1.5s ease;
+    transition: opacity 1.2s ease;
 }
 
 .moon-shadow {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    background: #030711;
-    transform: translateX(0);
-    transition: transform 1.5s ease;
-    z-index: 2;
+    background: #151322;
+    transition: clip-path 1.2s cubic-bezier(.25,1,.5,1);
+    box-shadow: inset 10px 10px 25px rgba(0,0,0,.7);
 }
 
-.moon-photo {
+/* صورة براء */
+.moon-baraa {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     border-radius: 50%;
+    background: url('./d47f2397-617e-5a8b-be1a-a5ec5b33450f.jpg') center/cover no-repeat;
     opacity: 0;
-    transition: opacity 2s ease;
-    z-index: 3;
+    transform: scale(.9) rotate(-3deg);
+    transition: all 1.8s cubic-bezier(.25,1,.5,1);
+    box-shadow: 0 0 45px rgba(244,208,155,.7);
 }
 
+.moon-baraa::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 40%,
+        rgba(244,208,155,.25) 85%,
+        rgba(11,10,18,.6) 100%);
+    box-shadow: inset 0 0 20px rgba(244,208,155,.5);
+}
+
+/* اكتمال البدر */
 .moon-container.is-full-badr {
-    box-shadow:
-        0 0 25px rgba(255, 231, 176, .6),
-        0 0 65px rgba(255, 231, 176, .35),
-        0 0 110px rgba(255, 231, 176, .18);
+    top: 14%;
+    width: 220px;
+    height: 220px;
 }
 
-.moon-container.is-full-badr .moon-photo {
+.moon-container.is-full-badr .moon-glow {
+    opacity: .9;
+    background: radial-gradient(circle,
+        rgba(244,208,155,.55),
+        rgba(227,138,160,.15) 50%, transparent 75%);
+    inset: -50px;
+    animation: moonPulse 4s ease-in-out infinite;
+}
+
+.moon-container.is-full-badr .moon-baraa {
     opacity: 1;
+    transform: scale(1) rotate(0deg);
 }
 
-.quote-card {
-    width: min(100%, 600px);
-    min-height: 145px;
-    padding: 25px 22px;
+@keyframes moonPulse {
+    0%,100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.06); filter: brightness(1.15); }
+}
+
+/* شريط التقدم */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,.05);
+    z-index: 6;
+}
+
+.top-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,var(--rose),var(--gold));
+    transition: width .9s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 0 12px var(--gold);
+}
+
+/* بطاقة المحتوى */
+.frame {
+    position: relative;
+    z-index: 3;
+    width: min(92vw,620px);
+    margin-top: 170px;
+    padding: 38px 28px 34px;
+    border-radius: 32px;
+    background: rgba(11,10,18,.65);
+    border: 1px solid rgba(244,208,155,.16);
+    box-shadow: 0 22px 60px rgba(0,0,0,.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 1.2s ease;
+}
+
+.subtitle-top {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gold);
+    padding: 4px 16px;
+    border-radius: 999px;
+    background: rgba(244,208,155,.08);
+    border: 1px solid rgba(244,208,155,.15);
+    margin-bottom: 16px;
+}
+
+.quote-box {
+    min-height: 165px;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
-    text-align: center;
-    background: rgba(12, 20, 39, .64);
-    border: 1px solid rgba(225, 207, 164, .2);
-    border-radius: 18px;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 10px 35px rgba(0, 0, 0, .2);
+    align-items: center;
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    transition: opacity .7s ease, transform .8s ease, filter .7s ease;
+}
+
+.quote-box.is-leaving {
+    opacity: 0;
+    transform: translateY(-12px);
+    filter: blur(5px);
+}
+
+.quote-box.is-pre-enter {
+    transition: none;
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(5px);
 }
 
 .quote-text {
-    font-size: clamp(17px, 3.7vw, 23px);
+    font-family: 'Cairo', sans-serif;
+    font-size: 29px;
+    font-weight: 600;
     line-height: 2;
-    color: #f8f0df;
-    opacity: 1;
-    transition: opacity .5s ease;
+    color: var(--text);
+    text-shadow: 0 4px 16px rgba(0,0,0,.7);
 }
 
 .quote-sub {
-    display: none;
-}
-
-.hint {
-    margin-top: 24px;
-    font-size: 14px;
-    color: rgba(255, 255, 255, .65);
-    animation: pulse 2s infinite;
-    text-align: center;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: .45; }
-    50% { opacity: 1; }
-}
-
-.progress-container {
-    width: min(70%, 300px);
-    height: 3px;
-    background: rgba(255, 255, 255, .13);
-    border-radius: 10px;
-    margin-top: 25px;
-    overflow: hidden;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #bba16c, #fff0c8);
-    border-radius: 10px;
-    transition: width 1s ease;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--rose);
+    direction: ltr;
+    font-family: Arial, sans-serif;
 }
 
 .dots {
     display: flex;
-    gap: 9px;
-    margin-top: 14px;
-    direction: ltr;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 20px;
 }
 
 .dot {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, .25);
-    transition: all .5s ease;
+    background: rgba(255,255,255,.16);
+    transition: all .35s ease;
 }
 
 .dot.active {
-    background: #f5dca7;
-    box-shadow: 0 0 8px #f5dca7;
-    transform: scale(1.4);
+    width: 22px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,var(--rose),var(--gold));
 }
 
-.audio-tag {
+.hint {
+    margin-top: 22px;
+    font-size: 14px;
+    color: var(--muted);
+    transition: opacity .5s ease;
+}
+
+.hint.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.final-msg {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    font-family: 'Cairo', sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 2;
+    color: var(--gold);
+    transition: max-height 1.2s ease, opacity 1.2s ease, margin-top 1.2s ease;
+}
+
+.final-msg.is-visible {
+    max-height: 220px;
+    opacity: 1;
+    margin-top: 20px;
+}
+
+/* زر الموسيقى */
+.music-button {
     position: fixed;
-    z-index: 10;
-    top: 20px;
+    bottom: 20px;
     left: 20px;
-    width: 43px;
-    height: 43px;
-    border: 1px solid rgba(245, 220, 167, .35);
+    z-index: 20;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    background: rgba(13, 22, 42, .75);
-    color: #f5dca7;
+    border: 1px solid rgba(244,208,155,.35);
+    background: rgba(11,10,18,.8);
+    color: var(--gold);
     font-size: 21px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: .3s ease;
+    backdrop-filter: blur(8px);
+    transition: all .3s ease;
 }
 
-.audio-tag:hover {
-    background: rgba(245, 220, 167, .15);
-    transform: scale(1.08);
+.music-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 18px rgba(244,208,155,.3);
 }
 
-.audio-tag.muted {
-    opacity: .55;
-}
-
+/* الشهب */
 .shooting-star {
     position: fixed;
-    z-index: 5;
-    width: 110px;
+    z-index: 9;
+    width: 130px;
     height: 2px;
-    background: linear-gradient(90deg, transparent, #fff, transparent);
-    box-shadow: 0 0 10px #fff;
     pointer-events: none;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(244,208,155,.3),
+        #fff,
+        var(--gold));
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--gold),
+                0 0 16px rgba(244,208,155,.6);
     transform: rotate(-35deg);
-    animation: shooting 1s linear forwards;
+    animation: shoot 1.2s ease-out forwards;
 }
 
-@keyframes shooting {
+@keyframes shoot {
     0% {
         opacity: 0;
-        transform: translate(0, 0) rotate(-35deg);
+        transform: translate(0,0) rotate(-35deg) scaleX(.2);
     }
-    15% {
-        opacity: 1;
-    }
+    15% { opacity: 1; }
     100% {
         opacity: 0;
-        transform: translate(-350px, 220px) rotate(-35deg);
+        transform: translate(-350px,250px) rotate(-35deg) scaleX(1.5);
     }
 }
 
-.final-message {
-    display: none;
-    margin-top: 20px;
-    color: #f5dca7;
-    font-size: clamp(17px, 4vw, 24px);
-    text-align: center;
-    text-shadow: 0 0 15px rgba(245, 220, 167, .4);
-    animation: fadeIn 2s ease forwards;
+/* اللمعات */
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    font-size: 16px;
+    z-index: 10;
+    animation: driftUp 4.2s ease-out forwards;
 }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+@keyframes driftUp {
+    0% { transform: translateY(102vh) scale(.7); opacity: 0; }
+    18% { opacity: .9; }
+    100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
 }
 
-@media (max-height: 650px) {
-    .main-container {
-        padding-top: 55px;
-        padding-bottom: 15px;
-    }
-
-    .moon-container {
-        width: 135px;
-        height: 135px;
-        margin-bottom: 18px;
-    }
-
-    .quote-card {
-        min-height: 115px;
-        padding: 15px;
-    }
-
-    .hint {
-        margin-top: 15px;
-    }
+@media (max-width:520px) {
+    .moon-container { width:140px; height:140px; top:7%; }
+    .moon-container.is-full-badr { width:175px; height:175px; top:8%; }
+    .moon-phase { width:100px; height:100px; }
+    .frame { margin-top:135px; padding:28px 18px 24px; border-radius:24px; }
+    .quote-text { font-size:23px; }
+    .final-msg { font-size:18px; }
 }
 </style>
 </head>
 
-<body>
+<body onclick="nextLine()">
 
-<canvas id="starsCanvas"></canvas>
+<audio id="bgMusic" src="./music.mp3" loop preload="auto"></audio>
 
-<button type="button" class="audio-tag" id="audioTag" aria-label="تشغيل أو إيقاف الموسيقى">♫</button>
+<canvas id="starCanvas"></canvas>
 
-<audio id="backgroundMusic" src="./music.mp3" loop preload="auto"></audio>
+<div class="top-bar">
+    <div class="top-fill" id="topFill"></div>
+</div>
 
-<div class="main-container">
-
-    <h1 class="title">أحبكِ.. إلى براء 🌙</h1>
-
-    <div class="moon-container is-new-moon" id="moonContainer">
-        <div class="moon-base" id="moonBase"></div>
+<div class="moon-container" id="moonContainer">
+    <div class="moon-glow"></div>
+    <div class="moon-phase">
+        <div class="moon-light" id="moonLight"></div>
         <div class="moon-shadow" id="moonShadow"></div>
-        <img
-            class="moon-photo"
-            id="moonPhoto"
-            src="./d47f2397-617e-5a8b-be1a-a5ec5b33450f.jpg"
-            alt=""
-        >
+        <div class="moon-baraa"></div>
+    </div>
+</div>
+
+<main class="frame" id="mainFrame">
+
+    <div class="subtitle-top">إلى براء.. ألف مرة لا تكفي 🤍</div>
+
+    <div class="quote-box" id="quoteBox">
+        <div class="quote-text" id="quoteText">
+            لو قلتُ لكِ ألف مرة إنني أحبكِ فلن يكفي
+        </div>
+        <div class="quote-sub" id="quoteSub">
+            اضغطي في أي مكان للبدء
+        </div>
     </div>
 
-    <div class="quote-card">
-        <p class="quote-text" id="quoteText">
-            هناك أشياء لا تكفي الكلمات لوصفها...
-        </p>
-        <div class="quote-sub" id="quoteSub"></div>
-    </div>
+    <div class="dots" id="dots"></div>
 
     <div class="hint" id="hint">
         اضغطي في أي مكان للبدء 🌙
     </div>
 
-    <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
+    <div class="final-msg" id="finalMsg">
+        لا تعدّي الكلمات.. بل عدّي المرات التي اخترتكِ فيها حتى وأنتِ لا ترين 💌<br>
+        من ثعلوبك 🦊
     </div>
 
-    <div class="dots" id="dots">
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-    </div>
+</main>
 
-    <div class="final-message" id="finalMessage">
-        ولكِ في قلبي مكان لا يشبهه أحد 🤍
-    </div>
-
-</div>
+<button class="music-button" id="musicButton"
+        aria-label="تشغيل الموسيقى"
+        title="تشغيل / إيقاف الموسيقى">
+    ♫
+</button>
 
 <script>
-// ========================================
-// إعدادات التتبع
-// ========================================
 
-const TRACK_URL =
-"https://script.google.com/macros/s/AKfycbyh4v23zEgxSqhOW6HbdnDfo1GjDnyWY8_uu-peC_EljE-5A1SLhMcnHziBzIBZTySphw/exec";
+const TRACK_URL = "https://script.google.com/macros/s/AKfycbyh4v23zEgxSqhOW6HbdnDfo1GjDnyWY8_uu-peC_EljE-5A1SLhMcnHziBzIBZTySphw/exec";
 
-function trackEvent(eventName, choice = "") {
-    try {
-        fetch(TRACK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                event: eventName,
-                choice: choice,
-                time: new Date().toISOString()
-            })
-        });
-    } catch (error) {
-        console.log("Tracking error:", error);
-    }
+function trackEvent(event, choice = "") {
+    fetch(TRACK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {"Content-Type":"text/plain;charset=utf-8"},
+        body: JSON.stringify({event:event,choice:choice})
+    }).catch(err => console.log(err));
 }
 
-// ========================================
-// الرسائل
-// ========================================
+/* الموسيقى */
+const bgMusic = document.getElementById('bgMusic');
+const musicButton = document.getElementById('musicButton');
 
+let audioStarted = false;
+
+bgMusic.volume = 0.45;
+
+function startMusicOnce() {
+    if (audioStarted) return;
+
+    bgMusic.play().then(() => {
+        audioStarted = true;
+        musicButton.textContent = "♫";
+        musicButton.style.opacity = "1";
+    }).catch(() => {});
+}
+
+musicButton.addEventListener('click', function(e) {
+    e.stopPropagation();
+
+    if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+            audioStarted = true;
+            musicButton.textContent = "♫";
+        }).catch(() => {});
+    } else {
+        bgMusic.pause();
+        musicButton.textContent = "♪";
+    }
+});
+
+/* العبارات */
 const lines = [
-    "لو قلتُ لكِ ألف مرة إنني أحبكِ فلن يكفي، لأنني في كل مرة أعني شيئًا مختلفًا قليلًا.",
-
-    "أحبكِ للطريقة التي تجعلين بها اللحظات العادية تبدو مميزة،",
-
-    "وللطريقة التي يبقى بها حضوركِ معي حتى بعد رحيلكِ.",
-
-    "وربما تنفد مني يومًا طرق قولها، لكنني لا أظن أن أسبابها ستنفد أبدًا.",
-
-    "فإذا قلتُ لكِ ألف مرة إنني أحبكِ، لا تعدّي الكلمات؛",
-
-    "عدّي المرات التي اخترتكِ فيها حتى حين لم تكوني هناك لترَين ذلك."
+    {
+        text: "لو قلتُ لكِ ألف مرة إنني أحبكِ فلن يكفي، لأنني في كل مرة أعني شيئًا مختلفًا قليلًا.",
+        sub: "If I tell you a thousand times that I love you it still won't be enough because every time I say it I mean something a little different"
+    },
+    {
+        text: "أحبكِ للطريقة التي تجعلين بها اللحظات العادية تبدو مميزة،",
+        sub: "I love you for the way you make ordinary moments feel special"
+    },
+    {
+        text: "وللطريقة التي يبقى بها حضوركِ معي حتى بعد رحيلكِ.",
+        sub: "For the way your presence stays with me even after you're gone"
+    },
+    {
+        text: "وربما تنفد مني يومًا طرق قولها، لكنني لا أظن أن أسبابها ستنفد أبدًا.",
+        sub: "And maybe one day I'll run out of ways to say it, but I don't think I'll ever run out of reasons"
+    },
+    {
+        text: "فإذا قلتُ لكِ ألف مرة إنني أحبكِ، لا تعدّي الكلمات؛",
+        sub: "So if I tell you a thousand times that I love you, don't count the words"
+    },
+    {
+        text: "عدّي المرات التي اخترتكِ فيها حتى حين لم تكوني هناك لترَين ذلك.",
+        sub: "Count the times I chose you even when you weren't there to see it"
+    }
 ];
 
-// ========================================
-// مراحل القمر
-// يبدأ مظلمًا وينتهي بدرًا
-// ========================================
-
+/*
+  أطوار القمر:
+  يبدأ مظلماً تماماً ثم يزداد النور تدريجياً
+  حتى يصل إلى البدر الكامل.
+*/
 const moonPhases = [
-    { light: 0.08, shadow: 90 },
-    { light: 0.25, shadow: 75 },
-    { light: 0.45, shadow: 55 },
-    { light: 0.65, shadow: 35 },
-    { light: 0.85, shadow: 15 },
-    { light: 1, shadow: 0, full: true }
+    {lightOpacity:0, shadowClip:'inset(0px 0px 0px 0px)'},
+    {lightOpacity:.35, shadowClip:'inset(20px 20px 20px 20px)'},
+    {lightOpacity:.55, shadowClip:'inset(40px 40px 40px 40px)'},
+    {lightOpacity:.75, shadowClip:'inset(60px 60px 60px 60px)'},
+    {lightOpacity:.9, shadowClip:'inset(85px 85px 85px 85px)'},
+    {lightOpacity:1, shadowClip:'inset(130px 130px 130px 130px)',full:true}
 ];
 
-let currentStep = -1;
+const dots = document.getElementById('dots');
+
+lines.forEach((_,i) => {
+    const d = document.createElement('span');
+    d.className = 'dot';
+    d.id = `dot-${i}`;
+    dots.appendChild(d);
+});
+
+let idx = -1;
 let busy = false;
-let finished = false;
 
-const quoteText = document.getElementById("quoteText");
-const hint = document.getElementById("hint");
-const progressBar = document.getElementById("progressBar");
-const moonContainer = document.getElementById("moonContainer");
-const moonBase = document.getElementById("moonBase");
-const moonShadow = document.getElementById("moonShadow");
-const finalMessage = document.getElementById("finalMessage");
-const dots = document.querySelectorAll(".dot");
-
-// ========================================
-// تحديث القمر
-// ========================================
-
+/* تحديث القمر */
 function updateMoon(step) {
+    const moonContainer = document.getElementById('moonContainer');
+    const moonLight = document.getElementById('moonLight');
+    const moonShadow = document.getElementById('moonShadow');
+
     const phase = moonPhases[step];
 
-    moonBase.style.opacity = phase.light;
-
-    moonShadow.style.transform =
-        `translateX(${phase.shadow}%)`;
+    moonLight.style.opacity = phase.lightOpacity;
+    moonShadow.style.clipPath = phase.shadowClip;
+    moonShadow.style.webkitClipPath = phase.shadowClip;
 
     if (phase.full) {
-        moonContainer.classList.remove("is-new-moon");
-        moonContainer.classList.add("is-full-badr");
-
-        trackEvent("badr_full_moon");
+        moonContainer.classList.add('is-full-badr');
+    } else {
+        moonContainer.classList.remove('is-full-badr');
     }
 }
 
-// ========================================
-// الشهب
-// ========================================
-
+/* إنشاء الشهب */
 function spawnShootingStars() {
-    const star = document.createElement("div");
-    star.className = "shooting-star";
 
-    star.style.top = (Math.random() * 45 + 5) + "%";
-    star.style.left = (Math.random() * 65 + 25) + "%";
-
-    document.body.appendChild(star);
-
-    setTimeout(() => {
-        star.remove();
-    }, 1100);
-}
-
-// ========================================
-// الانتقال للرسالة التالية
-// ========================================
-
-function nextLine() {
-    if (busy || finished) return;
-
-    busy = true;
-
-    currentStep++;
-
-    spawnShootingStars();
-
-    hint.style.display = "none";
-
-    if (currentStep < lines.length) {
-
-        quoteText.style.opacity = "0";
-
-        setTimeout(() => {
-
-            quoteText.textContent = lines[currentStep];
-
-            quoteText.style.opacity = "1";
-
-            updateMoon(currentStep);
-
-            progressBar.style.width =
-                ((currentStep + 1) / lines.length * 100) + "%";
-
-            dots.forEach((dot, index) => {
-                dot.classList.toggle(
-                    "active",
-                    index <= currentStep
-                );
-            });
-
-            trackEvent(
-                "badr_step_" + (currentStep + 1),
-                lines[currentStep]
-            );
-
-            if (currentStep === lines.length - 1) {
-                setTimeout(() => {
-                    finalMessage.style.display = "block";
-                }, 1200);
-            }
-
-            busy = false;
-
-        }, 450);
-
-    } else {
-        finished = true;
-        busy = false;
-    }
-}
-
-// ========================================
-// الضغط في أي مكان بالصفحة
-// مع استثناء زر الموسيقى
-// ========================================
-
-document.addEventListener("click", function(event) {
-
-    if (event.target.closest("#audioTag")) {
-        return;
-    }
-
-    nextLine();
-
-});
-
-// ========================================
-// الموسيقى
-// ========================================
-
-const audio = document.getElementById("backgroundMusic");
-const audioTag = document.getElementById("audioTag");
-
-let musicPlaying = false;
-
-audioTag.addEventListener("click", function(event) {
-    event.stopPropagation();
-
-    if (musicPlaying) {
-        audio.pause();
-        musicPlaying = false;
-        audioTag.classList.add("muted");
-        trackEvent("music_paused");
-    } else {
-        audio.play().then(() => {
-            musicPlaying = true;
-            audioTag.classList.remove("muted");
-            trackEvent("music_played");
-        }).catch(error => {
-            console.log("Audio could not play:", error);
-        });
-    }
-});
-
-// ========================================
-// خلفية النجوم
-// ========================================
-
-const canvas = document.getElementById("starsCanvas");
-const ctx = canvas.getContext("2d");
-
-let stars = [];
-
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    stars = [];
-
-    const count = Math.floor(
-        (canvas.width * canvas.height) / 4500
-    );
+    const count = 2 + Math.floor(Math.random() * 3);
 
     for (let i = 0; i < count; i++) {
-        stars.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            radius: Math.random() * 1.5 + 0.3,
-            alpha: Math.random(),
-            speed: Math.random() * 0.015 + 0.003
-        });
+
+        const star = document.createElement('div');
+        star.className = 'shooting-star';
+
+        const startX = 15 + Math.random() * 85;
+        const startY = 5 + Math.random() * 65;
+
+        star.style.left = startX + 'vw';
+        star.style.top = startY + 'vh';
+
+        star.style.animationDuration =
+            (0.8 + Math.random() * 0.8) + 's';
+
+        star.style.animationDelay = (i * 0.12) + 's';
+
+        // تنويع اتجاهات الشهب
+        if (Math.random() > .5) {
+            star.style.transform = 'rotate(-35deg)';
+        } else {
+            star.style.transform = 'rotate(-20deg)';
+        }
+
+        document.body.appendChild(star);
+
+        setTimeout(() => star.remove(), 2200);
     }
 }
 
-function drawStars() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+/* الانتقال بين العبارات */
+function nextLine() {
 
-    stars.forEach(star => {
+    startMusicOnce();
 
-        star.alpha += star.speed;
+    if (busy || idx >= lines.length - 1) return;
 
-        if (star.alpha >= 1 || star.alpha <= 0.2) {
-            star.speed *= -1;
+    busy = true;
+    idx++;
+
+    const item = lines[idx];
+
+    const quoteBox = document.getElementById('quoteBox');
+    const quoteText = document.getElementById('quoteText');
+    const quoteSub = document.getElementById('quoteSub');
+    const topFill = document.getElementById('topFill');
+    const hint = document.getElementById('hint');
+    const finalMsg = document.getElementById('finalMsg');
+
+    document.querySelectorAll('.dot').forEach((dot,i) => {
+        dot.classList.toggle('active',i === idx);
+    });
+
+    trackEvent(`badr_step_${idx+1}_of_${lines.length}`,item.text);
+
+    topFill.style.width =
+        `${((idx+1)/lines.length)*100}%`;
+
+    updateMoon(idx);
+
+    // شهب مع كل ضغطة
+    spawnShootingStars();
+
+    quoteBox.classList.add('is-leaving');
+
+    setTimeout(() => {
+
+        quoteText.textContent = item.text;
+        quoteSub.textContent = item.sub;
+
+        quoteBox.classList.add('is-pre-enter');
+        quoteBox.classList.remove('is-leaving');
+
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                quoteBox.classList.remove('is-pre-enter');
+            });
+        });
+
+        spawnSparkles(idx === lines.length - 1 ? 22 : 6);
+
+        if (idx === lines.length - 1) {
+
+            hint.classList.add('is-hidden');
+
+            setTimeout(() => {
+                finalMsg.classList.add('is-visible');
+            },400);
+
+        } else {
+
+            hint.textContent = "اضغطي للسطر التالي 🌕";
+
         }
 
-        ctx.beginPath();
+        setTimeout(() => {
+            busy = false;
+        },450);
 
-        ctx.arc(
-            star.x,
-            star.y,
-            star.radius,
-            0,
-            Math.PI * 2
-        );
+    },480);
+}
+
+/* اللمعات */
+function spawnSparkles(count) {
+
+    const icons = ['✨','🤍','🌙','🌸','⭐'];
+
+    for (let i = 0; i < count; i++) {
+
+        const el = document.createElement('div');
+
+        el.className = 'sparkle';
+
+        el.textContent =
+            icons[Math.floor(Math.random()*icons.length)];
+
+        el.style.left = (10+Math.random()*80)+'vw';
+
+        el.style.animationDuration =
+            (3.4+Math.random()*2)+'s';
+
+        el.style.animationDelay =
+            (Math.random()*.6)+'s';
+
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(),6000);
+    }
+}
+
+/* النجوم في السماء */
+const canvas = document.getElementById('starCanvas');
+const ctx = canvas.getContext('2d');
+
+let stars = [];
+let t = 0;
+
+function initStars() {
+
+    const dpr = Math.min(window.devicePixelRatio||1,2);
+
+    canvas.width = window.innerWidth*dpr;
+    canvas.height = window.innerHeight*dpr;
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    stars = Array.from({length:70},() => ({
+        x:Math.random()*window.innerWidth,
+        y:Math.random()*window.innerHeight,
+        r:.8+Math.random()*1.8,
+        twinkle:Math.random()*Math.PI*2,
+        speed:.015+Math.random()*.02
+    }));
+}
+
+window.addEventListener('resize',initStars);
+
+initStars();
+
+function drawStars() {
+
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+    t += .018;
+
+    for (const s of stars) {
+
+        s.twinkle += s.speed;
+
+        const alpha =
+            .2+(Math.sin(s.twinkle)*.5+.5)*.65;
 
         ctx.fillStyle =
-            `rgba(255,255,255,${star.alpha})`;
+            `rgba(244,208,155,${alpha})`;
 
+        ctx.beginPath();
+        ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
         ctx.fill();
-    });
+    }
 
     requestAnimationFrame(drawStars);
 }
 
-window.addEventListener("resize", resizeCanvas);
-
-resizeCanvas();
 drawStars();
 
-// ========================================
-// تسجيل فتح الصفحة
-// ========================================
-
-trackEvent("page_opened");
-
 </script>
-
 </body>
 </html>
